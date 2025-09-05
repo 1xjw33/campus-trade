@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: campus-trade-back
+    env: docker
+    dockerfilePath: ./deploy/Dockerfile
+    plan: free
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: MYSQL_URL
+        fromDatabase:
+          name: campus-mysql
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: redis
+          name: campus-redis
+          property: connectionString
+
+databases:
+  - name: campus-mysql
+    databaseName: campus_trade
+    user: campus
+    plan: starter
+
+redis:
+  - name: campus-redis
+    plan: starter
